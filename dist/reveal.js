@@ -18,8 +18,8 @@
      const scale=Math.max(cellW/image.width,cellH/image.height);
      const w=image.width*scale,h=image.height*scale;
      const x=i%cols*cellW,y=Math.floor(i/cols)*cellH;
-     paint.save();paint.beginPath();paint.rect(x,y,cellW,cellH);paint.clip();
-     paint.drawImage(image,x+(cellW-w)/2,y+(cellH-h)/2,w,h);paint.restore();
+     paint.save();paint.translate(x+cellW/2+Math.sin(i*7)*cellW*.2,y+cellH/2+Math.cos(i*9)*cellH*.2);paint.rotate(Math.sin(i*13)*.24);paint.beginPath();paint.rect(-cellW*.6,-cellH*.6,cellW*1.2,cellH*1.2);paint.clip();
+     paint.drawImage(image,-w*.6,-h*.6,w*1.2,h*1.2);paint.restore();
    });
  }
  function wake(){if(!frame)frame=requestAnimationFrame(render);}
@@ -50,4 +50,19 @@
    if(drops.length)wake();
  }
  new ResizeObserver(()=>{layout();wake();}).observe(hero);
+})();
+
+(() => {
+ const video=document.querySelector('.hero-film');
+ let timer;
+ function playOnScroll(){
+   const box=video.getBoundingClientRect();
+   if(document.hidden || box.bottom<=0 || box.top>=innerHeight)return;
+   video.muted=true;
+   video.play().catch(()=>{});
+   clearTimeout(timer);timer=setTimeout(()=>video.pause(),140);
+ }
+ window.addEventListener('wheel',playOnScroll,{passive:true});
+ window.addEventListener('scroll',playOnScroll,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
 })();
