@@ -1,19 +1,18 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches;
+const paused = false;
 
 const videoVisibility = new Map();
 const detail = $('#detail-video');
 function playSafely(v) { v.muted = true; if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => { v.dataset.blocked = 'true'; }); }
 function syncVideo(v) { if (!paused && !document.hidden && videoVisibility.get(v) && !v.closest('[hidden]') && !$('#film-dialog').open) playSafely(v); else v.pause(); }
 const observer = new IntersectionObserver(entries => entries.forEach(e => { videoVisibility.set(e.target,e.isIntersecting); syncVideo(e.target); }), {rootMargin:'100px',threshold:0.01});
-function setMotion(value) { paused=value;document.body.classList.toggle('motion-paused',paused);$('#motion').setAttribute('aria-pressed',String(paused));$('#motion').setAttribute('aria-label',paused?'Resume motion':'Pause motion');$('#motion').textContent=paused?'▶':'Ⅱ'; videoVisibility.forEach((_,v)=>syncVideo(v));if(paused)detail.pause(); }
-$('#motion').addEventListener('click',()=>setMotion(!paused));reduced.addEventListener('change',e=>setMotion(e.matches));setMotion(paused);
+
 document.addEventListener('visibilitychange',()=>{videoVisibility.forEach((_,v)=>syncVideo(v));if(document.hidden)detail.pause();});
 for (const card of document.querySelectorAll('.film-card')) {
   const video = card.querySelector('video');
-  const title = card.querySelector('h3').textContent;
+  const title = card.querySelector('button').getAttribute('aria-label').replace(/^Open /, '');
   const original = card.dataset.original;
   video.addEventListener('error', () => {
     const label = document.createElement('span');
