@@ -56,7 +56,8 @@ body.motion-paused #liquid{animation-play-state:paused}
 .collection .film-card{padding:8px}
 .hero .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
 
-#photo-reveal{z-index:3}
+/* Keep the collage reveal behind the hero artwork and foreground content. */
+#photo-reveal{z-index:1}
 .hero-content{z-index:2}
 .header nav{margin-left:auto}
 
