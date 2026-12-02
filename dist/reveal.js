@@ -52,17 +52,12 @@
  new ResizeObserver(()=>{layout();wake();}).observe(hero);
 })();
 
+
 (() => {
- const video=document.querySelector('.hero-film');
- let timer;
- function playOnScroll(){
-   const box=video.getBoundingClientRect();
-   if(document.hidden || box.bottom<=0 || box.top>=innerHeight)return;
-   video.muted=true;
-   video.play().catch(()=>{});
-   clearTimeout(timer);timer=setTimeout(()=>video.pause(),140);
- }
- window.addEventListener('wheel',playOnScroll,{passive:true});
- window.addEventListener('scroll',playOnScroll,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+ const art=document.querySelector('.hero-art');
+ const hero=document.querySelector('#home');
+ hero.addEventListener('pointermove',event=>{
+   const rect=art.getBoundingClientRect();
+   art.style.setProperty('--shine', ((event.clientX-rect.left)/rect.width*100)+'%');
+ },{passive:true});
 })();
