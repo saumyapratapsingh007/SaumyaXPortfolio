@@ -64,3 +64,16 @@ body.motion-paused #liquid{animation-play-state:paused}
 .hero-art{--shine:50%;position:relative;width:min(92vw,1200px);margin:auto;pointer-events:none}
 .hero-art img{display:block;width:100%;height:auto;max-height:55svh;object-fit:contain;filter:drop-shadow(0 3px 12px #b0dfff25)}
 .glass-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent calc(var(--shine) - 18%),#b5eaff33 calc(var(--shine) - 9%),#ffffffbb var(--shine),transparent calc(var(--shine) + 12%));mask:url('media/hero-image.png') center/contain no-repeat;-webkit-mask:url('media/hero-image.png') center/contain no-repeat;mix-blend-mode:screen;opacity:.65}
+
+
+/* Luminous ribbons sit below the collage and the fixed hero artwork. */
+#aurora{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.aurora-fallback{background:radial-gradient(ellipse at 20% 70%,#02cbed29,transparent 55%),radial-gradient(ellipse at 80% 30%,#923cff29,transparent 55%)}
+.work{position:relative;isolation:isolate;--entry:1}
+.work-light{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.work-light::before{content:'';position:absolute;inset:0 0 auto;height:300px;background:radial-gradient(ellipse at 30% 0,#5ceeff66,transparent 60%),radial-gradient(ellipse at 75% 0,#ad62ff55,transparent 60%);opacity:calc(1 - var(--entry));transform:translateY(calc((1 - var(--entry))*-100px))}
+.work-light::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#68e8ff,#d7bbff,#934fff,transparent);box-shadow:0 0 24px #73dbff;opacity:calc(1 - var(--entry))}
+@media(prefers-reduced-motion:no-preference){
+ .work.motion-ready{transform:perspective(1400px) translateY(calc((1 - var(--entry))*64px)) rotateX(calc((1 - var(--entry))*4deg)) scale(calc(.97 + var(--entry)*.03));transform-origin:50% 0;border-radius:calc((1 - var(--entry))*42px) calc((1 - var(--entry))*42px) 0 0}
+ .work.motion-ready>.section-heading{transform:translateY(calc((1 - var(--entry))*24px));opacity:calc(.55 + var(--entry)*.45)}
+}
