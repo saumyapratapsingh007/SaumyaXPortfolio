@@ -6,7 +6,7 @@ const paused = false;
 const videoVisibility = new Map();
 const detail = $('#detail-video');
 function playSafely(v) { v.muted = true; if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => { v.dataset.blocked = 'true'; }); }
-function syncVideo(v) { if (!paused && !document.hidden && videoVisibility.get(v) && !v.closest('[hidden]') && !$('#film-dialog').open) playSafely(v); else v.pause(); }
+function syncVideo(v) { const collection=v.closest('.collection'); const previewAllowed=!collection || !document.querySelector('.orbit-collections') || collection.classList.contains('is-open') || [...collection.querySelectorAll('video')].indexOf(v)<3; if (previewAllowed && !paused && !document.hidden && videoVisibility.get(v) && !v.closest('[hidden]') && !$('#film-dialog').open) playSafely(v); else v.pause(); }
 const observer = new IntersectionObserver(entries => entries.forEach(e => { videoVisibility.set(e.target,e.isIntersecting); syncVideo(e.target); }), {rootMargin:'100px',threshold:0.01});
 
 document.addEventListener('visibilitychange',()=>{videoVisibility.forEach((_,v)=>syncVideo(v));if(document.hidden)detail.pause();});
@@ -50,3 +50,6 @@ $('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboar
 $('#year').textContent=new Date().getFullYear();
 
 
+
+document.addEventListener('collectionschange',()=>videoVisibility.forEach((_,v)=>syncVideo(v)));
+const spotlightVideo=document.querySelector('.spotlight-film');if(spotlightVideo)observer.observe(spotlightVideo);
